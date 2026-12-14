@@ -1,0 +1,7 @@
+Capas usadas pelo site:
+- capa-espreitador.webp
+- capa-mulher-afogada.webp
+- capa-dia-das-maes.webp
+- capa-photophobia.webp
+
+Os arquivos originais foram preservados em assets/.
