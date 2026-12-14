@@ -42,7 +42,16 @@ function setTheme(key) {
     requestAnimationFrame(() => copy.classList.remove('is-changing'));
   }, 260);
 }
-document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => setTheme(button.dataset.themeChoice)));
+document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
+  setTheme(button.dataset.themeChoice);
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    document.querySelector('.topbar').classList.remove('menu-open');
+    document.querySelector('.main-nav').classList.remove('open');
+    document.querySelector('.theme-nav').classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Abrir navegação');
+  }
+}));
 document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('is-active'))));
 // As capas são opcionais: coloque os arquivos em assets/capas/ ou mantenha os desenhos tipográficos.
 document.querySelectorAll('.book-cover .cover-image').forEach(image => {
@@ -52,15 +61,22 @@ document.querySelectorAll('.book-cover .cover-image').forEach(image => {
   if (image.complete && image.naturalWidth > 0) cover.classList.add('has-cover');
 });
 const menu = document.querySelector('.menu-toggle');
+const topbar = document.querySelector('.topbar');
+const nav = document.querySelector('.main-nav');
+const themeNav = document.querySelector('.theme-nav');
 menu.addEventListener('click', () => {
-  const nav = document.querySelector('.main-nav');
   const open = nav.classList.toggle('open');
+  topbar.classList.toggle('menu-open', open);
+  themeNav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Fechar navegação' : 'Abrir navegação');
 });
 document.querySelectorAll('.main-nav a').forEach(link => link.addEventListener('click', () => {
-  document.querySelector('.main-nav').classList.remove('open');
+  nav.classList.remove('open');
+  topbar.classList.remove('menu-open');
+  themeNav.classList.remove('open');
   menu.setAttribute('aria-expanded', 'false');
+  menu.setAttribute('aria-label', 'Abrir navegação');
 }));
 document.querySelector('.subscribe-form').addEventListener('submit', event => {
   event.preventDefault();
